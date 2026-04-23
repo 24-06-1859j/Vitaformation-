@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VitaFormation — Comité Départemental de la Croix Rouge de Birkelane</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#C8372D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VitaFormation">
+<link rel="apple-touch-icon" href="icon-192.svg">
+<meta name="description" content="Inscriptions formations Premiers Secours & Aide Soignant — Croix Rouge Birkelane">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rouge: #C8372D;
+    --rouge-clair: #E8524A;
+    --blanc: #FAF8F5;
+    --creme: #F2EDE6;
+    --gris: #7A7570;
+    --noir: #1A1614;
+    --vert: #2D6A4F;
+    --or: #D4A853;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--blanc);
+    color: var(--noir);
+    overflow-x: hidden;
+  }
+
+  /* PWA Install Banner */
+  .pwa-banner {
+    display: none;
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    z-index: 300; width: calc(100% - 40px); max-width: 420px;
+    background: var(--noir); color: white;
+    border-radius: 16px; padding: 16px 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+    align-items: center; gap: 14px;
+    animation: slideUp 0.4s ease;
+  }
+  .pwa-banner.visible { display: flex; }
+  .pwa-banner-icon {
+    width: 46px; height: 46px; flex-shrink: 0;
+  }
+  .pwa-banner-text { flex: 1; }
+  .pwa-banner-text strong { font-size: 0.9rem; display: block; margin-bottom: 2px; }
+  .pwa-banner-text span { font-size: 0.78rem; color: rgba(255,255,255,0.55); }
+  .pwa-banner-actions { display: flex; gap: 8px; flex-shrink: 0; }
+  .btn-install {
+    background: var(--rouge); color: white;
+    border: none; padding: 8px 16px; border-radius: 8px;
+    font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; white-space: nowrap;
+  }
+  .btn-dismiss {
+    background: rgba(255,255,255,0.1); color: white;
+    border: none; padding: 8px 12px; border-radius: 8px;
+    font-size: 0.82rem; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(250,248,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,55,45,0.12);
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem; color: var(--rouge);
+    text-decoration: none;
+  }
+  .logo-emblem {
+    width: 48px; height: 48px;
+    flex-shrink: 0;
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    color: var(--gris); text-decoration: none; font-size: 0.9rem;
+    font-weight: 500; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rouge); }
+  .btn-nav {
+    background: var(--rouge); color: white; border: none;
+    padding: 10px 22px; border-radius: 8px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-nav:hover { background: var(--rouge-clair); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(200,55,45,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(45,106,79,0.05) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(200,55,45,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(200,55,45,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; max-width: 620px; animation: fadeUp 0.8s ease both; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(200,55,45,0.1); color: var(--rouge);
+    padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+    margin-bottom: 28px; border: 1px solid rgba(200,55,45,0.2);
+  }
+  .hero-badge-dot { width: 7px; height: 7px; background: var(--rouge); border-radius: 50%; animation: pulse 2s infinite; }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.1; color: var(--noir); margin-bottom: 24px;
+  }
+  h1 em { color: var(--rouge); font-style: italic; }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--gris); line-height: 1.7;
+    margin-bottom: 40px; font-weight: 300;
+  }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--rouge); color: white;
+    padding: 14px 30px; border-radius: 10px; font-weight: 600;
+    font-size: 1rem; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--rouge-clair); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,55,45,0.3); }
+  .btn-secondary {
+    background: transparent; color: var(--noir);
+    padding: 14px 30px; border-radius: 10px; font-weight: 500;
+    font-size: 1rem; border: 2px solid rgba(26,22,20,0.15); cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--rouge); color: var(--rouge); }
+
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 56px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .stat { }
+  .stat-num { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--rouge); }
+  .stat-label { font-size: 0.82rem; color: var(--gris); font-weight: 500; margin-top: 2px; }
+
+  .hero-visual {
+    position: absolute; right: 48px; top: 50%;
+    transform: translateY(-50%);
+    width: 380px; height: 420px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-card {
+    background: white; border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    padding: 28px; border: 1px solid rgba(200,55,45,0.1);
+    position: absolute;
+  }
+  .hero-card-main { width: 300px; top: 40px; right: 0; }
+  .hero-card-sm { width: 200px; bottom: 30px; left: -30px;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.1); }
+  .card-icon { font-size: 2rem; margin-bottom: 12px; }
+  .card-title { font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin-bottom: 6px; }
+  .card-sub { font-size: 0.82rem; color: var(--gris); margin-bottom: 14px; }
+  .card-progress { height: 4px; background: var(--creme); border-radius: 99px; overflow: hidden; }
+  .card-progress-fill { height: 100%; background: var(--rouge); border-radius: 99px; width: 72%; animation: growBar 1s 1s ease both; }
+  .card-tag {
+    display: inline-block; background: rgba(45,106,79,0.1); color: var(--vert);
+    font-size: 0.75rem; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  }
+  .card-sm-title { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+  .card-sm-sub { font-size: 0.78rem; color: var(--gris); }
+  .card-avatars { display: flex; margin-top: 12px; }
+  .avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--rouge); border: 2px solid white; margin-left: -8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.65rem; font-weight: 700; }
+  .avatar:first-child { margin-left: 0; }
+  .avatar.g { background: var(--vert); }
+  .avatar.o { background: var(--or); color: var(--noir); }
+
+  /* FORMATIONS */
+  section { padding: 90px 48px; }
+  .section-label {
+    font-size: 0.78rem; font-weight: 600; color: var(--rouge);
+    text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    line-height: 1.2; margin-bottom: 16px;
+  }
+  .section-sub { font-size: 1rem; color: var(--gris); max-width: 480px; line-height: 1.7; margin-bottom: 48px; }
+
+  .formations-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .formation-card {
+    background: white; border-radius: 16px;
+    border: 1px solid rgba(0,0,0,0.07);
+    overflow: hidden; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .formation-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.1); }
+  .fc-header {
+    padding: 28px 28px 20px;
+    position: relative;
+  }
+  .fc-header.rouge { background: linear-gradient(135deg, #C8372D, #e8524a); }
+  .fc-header.vert { background: linear-gradient(135deg, #2D6A4F, #40916C); }
+  .fc-header.or { background: linear-gradient(135deg, #B5883A, #D4A853); }
+  .fc-emoji { font-size: 2.4rem; margin-bottom: 10px; }
+  .fc-titre { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: white; margin-bottom: 6px; }
+  .fc-duree { font-size: 0.8rem; color: rgba(255,255,255,0.8); }
+  .fc-certif {
+    position: absolute; top: 20px; right: 20px;
+    background: rgba(255,255,255,0.2); color: white;
+    font-size: 0.72rem; font-weight: 600; padding: 4px 10px;
+    border-radius: 999px; backdrop-filter: blur(4px);
+  }
+  .fc-body { padding: 22px 28px 28px; }
+  .fc-desc { font-size: 0.9rem; color: var(--gris); line-height: 1.6; margin-bottom: 18px; }
+  .fc-modules { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .module-tag {
+    background: var(--creme); color: var(--gris);
+    font-size: 0.75rem; padding: 4px 10px; border-radius: 6px; font-weight: 500;
+  }
+  .fc-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 18px; border-top: 1px solid var(--creme);
+  }
+  .fc-prix { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--noir); }
+  .fc-prix span { font-size: 0.8rem; font-family: 'DM Sans', sans-serif; color: var(--gris); font-weight: 400; }
+  .btn-inscrire {
+    background: var(--noir); color: white;
+    padding: 8px 18px; border-radius: 8px; font-size: 0.84rem;
+    font-weight: 600; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .btn-inscrire:hover { background: var(--rouge); }
+
+  /* COMMENT ÇA MARCHE */
+  .steps-section { background: var(--creme); }
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px; margin-top: 0;
+  }
+  .step {
+    text-align: center; padding: 32px 20px;
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp 0.6s ease forwards;
+  }
+  .step:nth-child(1) { animation-delay: 0.1s; }
+  .step:nth-child(2) { animation-delay: 0.2s; }
+  .step:nth-child(3) { animation-delay: 0.3s; }
+  .step:nth-child(4) { animation-delay: 0.4s; }
+  .step-num {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--rouge); color: white;
+    font-family: 'DM Serif Display', serif; font-size: 1.4rem;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 6px 20px rgba(200,55,45,0.3);
+  }
+  .step h3 { font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin-bottom: 10px; }
+  .step p { font-size: 0.88rem; color: var(--gris); line-height: 1.6; }
+
+  /* FORMULAIRE */
+  .form-section {
+    background: var(--noir); color: var(--blanc);
+    padding: 90px 48px;
+  }
+  .form-section .section-label { color: var(--or); }
+  .form-section .section-title { color: var(--blanc); }
+  .form-section .section-sub { color: rgba(250,248,245,0.6); }
+  .form-container {
+    display: grid; grid-template-columns: 1fr 1.3fr; gap: 80px;
+    align-items: start;
+  }
+  .form-info { }
+  .form-feature {
+    display: flex; align-items: flex-start; gap: 14px;
+    margin-bottom: 24px;
+  }
+  .form-feature-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: rgba(212,168,83,0.15); color: var(--or);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0; margin-top: 2px;
+  }
+  .form-feature h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
+  .form-feature p { font-size: 0.84rem; color: rgba(250,248,245,0.55); line-height: 1.5; }
+
+  form { display: flex; flex-direction: column; gap: 18px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  label { font-size: 0.82rem; font-weight: 500; color: rgba(250,248,245,0.7); }
+  input, select, textarea {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--blanc);
+    padding: 12px 16px; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.92rem;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  input::placeholder, textarea::placeholder { color: rgba(250,248,245,0.3); }
+  select option { background: var(--noir); }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--rouge-clair);
+    background: rgba(255,255,255,0.09);
+  }
+  textarea { resize: vertical; min-height: 90px; }
+  .btn-submit {
+    background: var(--rouge); color: white;
+    padding: 16px; border-radius: 10px; font-weight: 700;
+    font-size: 1rem; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s; margin-top: 4px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-submit:hover {
+    background: var(--rouge-clair);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(200,55,45,0.4);
+  }
+  .form-note {
+    text-align: center; font-size: 0.78rem; color: rgba(250,248,245,0.35); margin-top: 8px;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(26,22,20,0.75);
+    backdrop-filter: blur(4px); z-index: 200;
+    display: none; align-items: center; justify-content: center;
+    animation: fadeIn 0.2s ease;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: white; border-radius: 20px; padding: 40px;
+    width: 90%; max-width: 480px; position: relative;
+    animation: scaleIn 0.25s ease;
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal-close {
+    position: absolute; top: 18px; right: 18px;
+    background: var(--creme); border: none; width: 34px; height: 34px;
+    border-radius: 50%; cursor: pointer; font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gris); transition: background 0.15s;
+  }
+  .modal-close:hover { background: #e8e3dc; }
+  .modal-icon { font-size: 2.5rem; margin-bottom: 14px; text-align: center; }
+  .modal h2 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; margin-bottom: 8px; text-align: center; }
+  .modal-desc { color: var(--gris); font-size: 0.9rem; text-align: center; margin-bottom: 28px; line-height: 1.6; }
+  .modal form { display: flex; flex-direction: column; gap: 14px; }
+  .modal input, .modal select {
+    background: var(--creme); border: 1px solid transparent;
+    color: var(--noir); padding: 12px 16px;
+  }
+  .modal input:focus, .modal select:focus { border-color: var(--rouge); background: white; }
+  .modal input::placeholder { color: #aaa; }
+  .modal select option { background: white; }
+  .modal .btn-submit { width: 100%; margin-top: 6px; }
+
+  /* CONFIRMATION */
+  .confirmation {
+    display: none; flex-direction: column;
+    align-items: center; text-align: center; padding: 20px 0;
+  }
+  .confirmation.active { display: flex; }
+  .check-circle {
+    width: 70px; height: 70px; border-radius: 50%;
+    background: rgba(45,106,79,0.1); color: var(--vert);
+    font-size: 2rem; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px; animation: popIn 0.4s ease;
+  }
+  .confirmation h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; margin-bottom: 10px; }
+  .confirmation p { color: var(--gris); font-size: 0.9rem; line-height: 1.6; }
+
+  /* FOOTER */
+  footer {
+    background: var(--noir); color: rgba(250,248,245,0.5);
+    padding: 40px 48px; text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.85rem;
+  }
+  footer a { color: var(--rouge); text-decoration: none; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes popIn {
+    0% { transform: scale(0); }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+  @keyframes growBar {
+    from { width: 0; }
+    to { width: 72%; }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-visual { display: none; }
+    section { padding: 60px 24px; }
+    .form-section { padding: 60px 24px; }
+    .form-container { grid-template-columns: 1fr; gap: 40px; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { padding: 30px 24px; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <!-- Logo Croix Rouge Sénégalaise CSS/SVG -->
+    <div class="logo-emblem">
+      <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <!-- Cercle blanc fond -->
+        <circle cx="24" cy="24" r="23" fill="white" stroke="#C8372D" stroke-width="2"/>
+        <!-- Croix rouge -->
+        <rect x="19" y="9" width="10" height="30" rx="1.5" fill="#C8372D"/>
+        <rect x="9" y="19" width="30" height="10" rx="1.5" fill="#C8372D"/>
+        <!-- Petit croissant vert (symbole Sénégal) -->
+        <text x="24" y="44.5" text-anchor="middle" font-size="5" fill="#2D6A4F" font-family="serif" font-weight="bold">SN</text>
+      </svg>
+    </div>
+    <div>
+      <div>VitaFormation</div>
+      <div style="font-size:0.65rem;color:var(--gris);font-weight:400;font-family:'DM Sans',sans-serif;line-height:1.2">Comité Dép. Croix Rouge · Birkelane</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#formations">Formations</a>
+    <a href="#comment">Comment ça marche</a>
+    <a href="#inscription">S'inscrire</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="btn-nav" onclick="scrollToSection('inscription')">Je m'inscris →</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="accueil">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <!-- Emblème hero -->
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px">
+      <svg width="62" height="62" viewBox="0 0 62 62" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="31" cy="31" r="30" fill="white" stroke="#C8372D" stroke-width="2.5"/>
+        <!-- Croix rouge principale -->
+        <rect x="25" y="11" width="12" height="40" rx="2" fill="#C8372D"/>
+        <rect x="11" y="25" width="40" height="12" rx="2" fill="#C8372D"/>
+        <!-- Étoile verte sénégalaise (5 branches) centrée -->
+        <polygon points="31,20 32.9,26.2 39.4,26.2 34.2,30 36.1,36.2 31,32.4 25.9,36.2 27.8,30 22.6,26.2 29.1,26.2" fill="none" stroke="#2D6A4F" stroke-width="0.8" opacity="0.5"/>
+      </svg>
+      <div>
+        <div style="font-family:'DM Serif Display',serif;font-size:1rem;color:var(--rouge);line-height:1.3">Croix Rouge Sénégalaise</div>
+        <div style="font-size:0.8rem;color:var(--gris);font-weight:500">Comité Dép. de Birkelane</div>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Comité Dép. Croix Rouge de Birkelane — Inscriptions ouvertes
+    </div>
+    <h1>Devenez acteur de la <em>sécurité</em> et des soins</h1>
+    <p class="hero-sub">Premiers secours, PSC1, PSE1, PSE2, Aide Soignant — Des formations pratiques et certifiantes animées par des professionnels de santé.</p>
+    <div class="hero-cta">
+      <a href="#formations" class="btn-primary" onclick="return scrollSmooth('formations')">Voir les formations</a>
+      <a href="#inscription" class="btn-secondary" onclick="return scrollSmooth('inscription')">S'inscrire maintenant</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">2 400+</div>
+        <div class="stat-label">Apprenants formés</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Taux de réussite</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">12</div>
+        <div class="stat-label">Formations disponibles</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card hero-card-main">
+      <div class="card-icon">🩺</div>
+      <div class="card-title">PSE1 — Premiers Secours</div>
+      <div class="card-sub">Module en cours · 72% complété</div>
+      <div class="card-progress"><div class="card-progress-fill"></div></div>
+    </div>
+    <div class="hero-card hero-card-sm">
+      <span class="card-tag">✓ Certifié</span>
+      <div style="margin-top:10px">
+        <div class="card-sm-title">Prochaine session</div>
+        <div class="card-sm-sub">Mardi 29 avr. · 09h00</div>
+      </div>
+      <div class="card-avatars">
+        <div class="avatar">ML</div>
+        <div class="avatar g">SK</div>
+        <div class="avatar o">JD</div>
+        <div class="avatar" style="background:#888;font-size:0.6rem">+8</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FORMATIONS -->
+<section id="formations">
+  <div class="section-label">Nos formations</div>
+  <div class="section-title">Choisissez votre parcours</div>
+  <p class="section-sub">Des formations reconnues par l'État, adaptées à tous les niveaux, du débutant au professionnel de santé.</p>
+
+  <div class="formations-grid">
+    <!-- PSC1 -->
+    <div class="formation-card">
+      <div class="fc-header rouge">
+        <div class="fc-emoji">🫀</div>
+        <div class="fc-titre">PSC1</div>
+        <div class="fc-duree">⏱ 1 journée (7h)</div>
+        <div class="fc-certif">Certifiant</div>
+      </div>
+      <div class="fc-body">
+        <p class="fc-desc">Prévention et Secours Civiques niveau 1 — geste de premier secours pour le grand public.</p>
+        <div class="fc-modules">
+          <span class="module-tag">Réanimation</span>
+          <span class="module-tag">Défibrillateur</span>
+          <span class="module-tag">Hémorragie</span>
+          <span class="module-tag">PLS</span>
+        </div>
+        <div class="fc-footer">
+          <div class="fc-prix">45 € <span>/ pers.</span></div>
+          <button class="btn-inscrire" onclick="openModal('PSC1 — Prévention et Secours Civiques', '45 €', '🫀')">S'inscrire</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PSE1 -->
+    <div class="formation-card">
+      <div class="fc-header vert">
+        <div class="fc-emoji">🚑</div>
+        <div class="fc-titre">PSE1</div>
+        <div class="fc-duree">⏱ 70h (théorie + pratique)</div>
+        <div class="fc-certif">Diplômant</div>
+      </div>
+      <div class="fc-body">
+        <p class="fc-desc">Premiers Secours en Équipe niveau 1 — pour devenir secouriste dans une équipe de premiers secours.</p>
+        <div class="fc-modules">
+          <span class="module-tag">Bilan</span>
+          <span class="module-tag">Trauma</span>
+          <span class="module-tag">Médical</span>
+          <span class="module-tag">Matériel</span>
+        </div>
+        <div class="fc-footer">
+          <div class="fc-prix">320 € <span>/ pers.</span></div>
+          <button class="btn-inscrire" onclick="openModal('PSE1 — Premiers Secours en Équipe Niv. 1', '320 €', '🚑')">S'inscrire</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PSE2 -->
+    <div class="formation-card">
+      <div class="fc-header or">
+        <div class="fc-emoji">🏥</div>
+        <div class="fc-titre">PSE2</div>
+        <div class="fc-duree">⏱ 90h — Niveau 2</div>
+        <div class="fc-certif">Diplômant</div>
+      </div>
+      <div class="fc-body">
+        <p class="fc-desc">Premiers Secours en Équipe niveau 2 — prise en charge avancée en binôme avec gestes techniques.</p>
+        <div class="fc-modules">
+          <span class="module-tag">Bilan avancé</span>
+          <span class="module-tag">Oxygène</span>
+          <span class="module-tag">Immobilisation</span>
+          <span class="module-tag">Téléguidage</span>
+        </div>
+        <div class="fc-footer">
+          <div class="fc-prix">490 € <span>/ pers.</span></div>
+          <button class="btn-inscrire" onclick="openModal('PSE2 — Premiers Secours en Équipe Niv. 2', '490 €', '🏥')">S'inscrire</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aide Soignant -->
+    <div class="formation-card">
+      <div class="fc-header" style="background: linear-gradient(135deg, #5B3A8A, #7B52B8);">
+        <div class="fc-emoji">💊</div>
+        <div class="fc-titre">Aide Soignant (DEAS)</div>
+        <div class="fc-duree">⏱ 1 435h (1 an)</div>
+        <div class="fc-certif">Diplôme d'État</div>
+      </div>
+      <div class="fc-body">
+        <p class="fc-desc">Diplôme d'État Aide Soignant — formation complète pour exercer dans les établissements de santé.</p>
+        <div class="fc-modules">
+          <span class="module-tag">Soins</span>
+          <span class="module-tag">Stages</span>
+          <span class="module-tag">Anatomie</span>
+          <span class="module-tag">Communication</span>
+        </div>
+        <div class="fc-footer">
+          <div class="fc-prix">Pris en charge <span>/ CPF</span></div>
+          <button class="btn-inscrire" onclick="openModal('Formation Aide Soignant (DEAS)', 'Financement CPF', '💊')">S'inscrire</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SST -->
+    <div class="formation-card">
+      <div class="fc-header" style="background: linear-gradient(135deg, #1A6B8A, #2896C0);">
+        <div class="fc-emoji">🦺</div>
+        <div class="fc-titre">SST — Sauveteur Secouriste du Travail</div>
+        <div class="fc-duree">⏱ 14h (2 jours)</div>
+        <div class="fc-certif">Certifiant</div>
+      </div>
+      <div class="fc-body">
+        <p class="fc-desc">Formation SST pour intervenir efficacement en cas d'accident sur votre lieu de travail.</p>
+        <div class="fc-modules">
+          <span class="module-tag">Accident travail</span>
+          <span class="module-tag">Secours</span>
+          <span class="module-tag">Prévention</span>
+        </div>
+        <div class="fc-footer">
+          <div class="fc-prix">180 € <span>/ pers.</span></div>
+          <button class="btn-inscrire" onclick="openModal('SST — Sauveteur Secouriste du Travail', '180 €', '🦺')">S'inscrire</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recyclage -->
+    <div class="formation-card">
+      <div class="fc-header" style="background: linear-gradient(135deg, #7A4522, #B06030);">
+        <div class="fc-emoji">🔄</div>
+        <div class="fc-titre">Recyclage & Mise à niveau</div>
+        <div class="fc-duree">⏱ 4h à 7h</div>
+        <div class="fc-certif">Recyclage</div>
+      </div>
+      <div class="fc-body">
+        <p class="fc-desc">Maintenez vos compétences à jour avec nos sessions de recyclage PSC1, SST, PSE1/PSE2.</p>
+        <div class="fc-modules">
+          <span class="module-tag">Révisions</span>
+          <span class="module-tag">Nouvelles pratiques</span>
+          <span class="module-tag">Validation</span>
+        </div>
+        <div class="fc-footer">
+          <div class="fc-prix">60 € <span>/ pers.</span></div>
+          <button class="btn-inscrire" onclick="openModal('Session de Recyclage / Mise à niveau', '60 €', '🔄')">S'inscrire</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMENT ÇA MARCHE -->
+<section class="steps-section" id="comment">
+  <div class="section-label">Comment ça marche</div>
+  <div class="section-title">Simple, rapide, efficace</div>
+  <p class="section-sub">En 4 étapes seulement, passez de l'inscription à la certification.</p>
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Choisissez votre formation</h3>
+      <p>Parcourez notre catalogue et sélectionnez la formation adaptée à votre projet professionnel ou personnel.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Remplissez le formulaire</h3>
+      <p>Complétez votre dossier d'inscription en ligne en quelques minutes. Paiement sécurisé ou financement CPF.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Confirmez votre session</h3>
+      <p>Vous recevez une confirmation par email avec les détails de votre session, le lieu et les documents à préparer.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>Obtenez votre certificat</h3>
+      <p>À l'issue de la formation, récupérez votre attestation ou diplôme reconnu par les autorités compétentes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULAIRE D'INSCRIPTION -->
+<section class="form-section" id="inscription">
+  <div class="section-label">Inscription</div>
+  <div class="section-title">Commencez votre parcours</div>
+  <p class="section-sub">Inscrivez-vous dès maintenant. Notre équipe vous recontacte sous 24h.</p>
+  <div class="form-container">
+    <div class="form-info">
+      <div class="form-feature">
+        <div class="form-feature-icon">🏆</div>
+        <div>
+          <h4>Formations certifiées</h4>
+          <p>Toutes nos formations sont agréées par les organismes officiels (Croix Rouge, INRS, ARS).</p>
+        </div>
+      </div>
+      <div class="form-feature">
+        <div class="form-feature-icon">💳</div>
+        <div>
+          <h4>Financement flexible</h4>
+          <p>CPF, OPCO, prise en charge entreprise ou paiement en ligne sécurisé. Nous vous guidons.</p>
+        </div>
+      </div>
+      <div class="form-feature">
+        <div class="form-feature-icon">📍</div>
+        <div>
+          <h4>Birkelane, Sénégal</h4>
+          <p>Sessions organisées à Birkelane et dans le département. Contactez-nous pour les lieux exacts.</p>
+        </div>
+      </div>
+      <div class="form-feature">
+        <div class="form-feature-icon">📞</div>
+        <div>
+          <h4>Nous contacter directement</h4>
+          <p>📧 cdbirkelane@gmail.com<br>📞 78 669 95 90<br>📍 Birkelane, Sénégal</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <form id="mainForm" onsubmit="handleMainSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prenom">Prénom *</label>
+            <input type="text" id="prenom" placeholder="Marie" required>
+          </div>
+          <div class="form-group">
+            <label for="nom">Nom *</label>
+            <input type="text" id="nom" placeholder="Dupont" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" placeholder="marie.dupont@email.com" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tel">Téléphone *</label>
+            <input type="tel" id="tel" placeholder="06 12 34 56 78" required>
+          </div>
+          <div class="form-group">
+            <label for="ville">Ville *</label>
+            <input type="text" id="ville" placeholder="Paris" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="formation">Formation souhaitée *</label>
+          <select id="formation" required>
+            <option value="">— Choisir une formation —</option>
+            <option>PSC1 — Prévention et Secours Civiques (45 €)</option>
+            <option>PSE1 — Premiers Secours en Équipe Niv.1 (320 €)</option>
+            <option>PSE2 — Premiers Secours en Équipe Niv.2 (490 €)</option>
+            <option>Formation Aide Soignant DEAS (financement CPF)</option>
+            <option>SST — Sauveteur Secouriste du Travail (180 €)</option>
+            <option>Session de Recyclage (60 €)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="financement">Mode de financement</label>
+          <select id="financement">
+            <option value="">— Sélectionner —</option>
+            <option>Paiement personnel</option>
+            <option>Compte Personnel de Formation (CPF)</option>
+            <option>Prise en charge employeur / OPCO</option>
+            <option>Pôle Emploi / France Travail</option>
+            <option>Je ne sais pas encore</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message ou question (optionnel)</label>
+          <textarea id="message" placeholder="Précisez vos disponibilités, votre niveau actuel, ou toute autre information utile…"></textarea>
+        </div>
+        <button type="submit" class="btn-submit">
+          ✚ Envoyer ma demande d'inscription
+        </button>
+        <p class="form-note">En soumettant ce formulaire, vous acceptez d'être recontacté par notre équipe. Aucun paiement requis à cette étape.</p>
+      </form>
+      <div class="confirmation" id="mainConfirmation">
+        <div class="check-circle">✓</div>
+        <h3>Demande envoyée !</h3>
+        <p>Merci pour votre inscription. Notre équipe vous contactera dans les 24 heures pour confirmer votre dossier et vous communiquer les détails de votre session.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:14px">
+    <svg width="50" height="50" viewBox="0 0 62 62" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="31" cy="31" r="30" fill="rgba(255,255,255,0.08)" stroke="rgba(200,55,45,0.5)" stroke-width="2"/>
+      <rect x="25" y="11" width="12" height="40" rx="2" fill="#C8372D"/>
+      <rect x="11" y="25" width="40" height="12" rx="2" fill="#C8372D"/>
+    </svg>
+    <div style="text-align:left">
+      <div style="font-family:'DM Serif Display',serif;font-size:1rem;color:rgba(250,248,245,0.85)">Croix Rouge Sénégalaise</div>
+      <div style="font-size:0.78rem;color:rgba(250,248,245,0.45)">Comité Départemental de Birkelane</div>
+    </div>
+  </div>
+  <p style="font-family:'DM Serif Display',serif;font-size:1rem;color:rgba(250,248,245,0.7);margin-bottom:6px">
+    VitaFormation — Formations Premiers Secours & Aide Soignant
+  </p>
+  <p style="margin-top:8px">
+    📧 <a href="mailto:cdbirkelane@gmail.com">cdbirkelane@gmail.com</a> &nbsp;|&nbsp;
+    📞 <a href="tel:+221786699590">78 669 95 90</a> &nbsp;|&nbsp;
+    📍 Birkelane, Sénégal
+  </p>
+  <p style="margin-top:10px;font-size:0.78rem;opacity:0.4">© 2025 Croix Rouge Birkelane · Tous droits réservés</p>
+</footer>
+
+<!-- MODAL D'INSCRIPTION RAPIDE -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent">
+      <div class="modal-icon" id="modalIcon">🩺</div>
+      <h2 id="modalTitle">Inscription</h2>
+      <p class="modal-desc" id="modalDesc">Remplissez ce formulaire rapide. Nous vous recontactons sous 24h pour confirmer votre inscription.</p>
+      <form onsubmit="handleModalSubmit(event)">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="form-group">
+            <label>Prénom *</label>
+            <input type="text" placeholder="Marie" required>
+          </div>
+          <div class="form-group">
+            <label>Nom *</label>
+            <input type="text" placeholder="Dupont" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" placeholder="marie@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Téléphone *</label>
+          <input type="tel" placeholder="06 12 34 56 78" required>
+        </div>
+        <div class="form-group">
+          <label>Formation</label>
+          <input type="text" id="modalFormation" readonly style="opacity:0.7;cursor:default">
+        </div>
+        <button type="submit" class="btn-submit">Confirmer mon inscription →</button>
+      </form>
+    </div>
+    <div class="confirmation" id="modalConfirmation">
+      <div class="check-circle">✓</div>
+      <h3>Inscription enregistrée !</h3>
+      <p>Parfait ! Vous recevrez un email de confirmation sous peu. Notre équipe vous appellera pour finaliser les détails.</p>
+    </div>
+  </div>
+</div>
+
+<!-- BANNIÈRE INSTALLATION PWA -->
+<div class="pwa-banner" id="pwaBanner">
+  <svg class="pwa-banner-icon" viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg">
+    <rect width="192" height="192" rx="36" fill="#C8372D"/>
+    <circle cx="96" cy="96" r="78" fill="white"/>
+    <rect x="76" y="32" width="40" height="128" rx="7" fill="#C8372D"/>
+    <rect x="32" y="76" width="128" height="40" rx="7" fill="#C8372D"/>
+  </svg>
+  <div class="pwa-banner-text">
+    <strong>Installer l'application</strong>
+    <span>Accès rapide sur votre écran d'accueil</span>
+  </div>
+  <div class="pwa-banner-actions">
+    <button class="btn-install" id="btnInstall">Installer</button>
+    <button class="btn-dismiss" id="btnDismiss">✕</button>
+  </div>
+</div>
+
+<script>
+  // Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(reg => console.log('SW enregistré:', reg.scope))
+        .catch(err => console.log('SW erreur:', err));
+    });
+  }
+
+  // PWA Install prompt
+  let deferredPrompt;
+  const banner = document.getElementById('pwaBanner');
+  const btnInstall = document.getElementById('btnInstall');
+  const btnDismiss = document.getElementById('btnDismiss');
+
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    setTimeout(() => banner.classList.add('visible'), 2000);
+  });
+
+  btnInstall.addEventListener('click', async () => {
+    banner.classList.remove('visible');
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      console.log('Installation:', outcome);
+      deferredPrompt = null;
+    }
+  });
+
+  btnDismiss.addEventListener('click', () => {
+    banner.classList.remove('visible');
+  });
+
+  window.addEventListener('appinstalled', () => {
+    banner.classList.remove('visible');
+    console.log('Application installée avec succès');
+  });
+
+  function scrollSmooth(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    return false;
+  }
+  function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function openModal(titre, prix, icon) {
+    document.getElementById('modalIcon').textContent = icon;
+    document.getElementById('modalTitle').textContent = titre;
+    document.getElementById('modalDesc').textContent = `Formation : ${titre} — ${prix}. Remplissez ce formulaire rapide, nous vous recontactons sous 24h.`;
+    document.getElementById('modalFormation').value = titre;
+    document.getElementById('modalContent').style.display = 'block';
+    document.getElementById('modalConfirmation').classList.remove('active');
+    document.getElementById('modalOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  function handleModalSubmit(e) {
+    e.preventDefault();
+    document.getElementById('modalContent').style.display = 'none';
+    document.getElementById('modalConfirmation').classList.add('active');
+    setTimeout(closeModal, 3000);
+  }
+
+  function handleMainSubmit(e) {
+    e.preventDefault();
+    document.getElementById('mainForm').style.display = 'none';
+    document.getElementById('mainConfirmation').classList.add('active');
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const target = document.getElementById(this.getAttribute('href').slice(1));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>

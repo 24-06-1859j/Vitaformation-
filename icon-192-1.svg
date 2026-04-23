@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <!-- Fond rouge -->
+  <rect width="192" height="192" rx="36" fill="#C8372D"/>
+  <!-- Cercle blanc -->
+  <circle cx="96" cy="96" r="78" fill="white"/>
+  <!-- Croix rouge -->
+  <rect x="76" y="32" width="40" height="128" rx="7" fill="#C8372D"/>
+  <rect x="32" y="76" width="128" height="40" rx="7" fill="#C8372D"/>
+  <!-- Texte SN -->
+  <text x="96" y="182" text-anchor="middle" font-size="18" fill="#2D6A4F" font-family="Georgia, serif" font-weight="bold">SN</text>
+</svg>

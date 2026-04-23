@@ -1,0 +1,40 @@
+{
+  "name": "VitaFormation — Croix Rouge Birkelane",
+  "short_name": "VitaFormation",
+  "description": "Inscriptions aux formations Premiers Secours et Aide Soignant — Comité Départemental Croix Rouge de Birkelane",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#C8372D",
+  "theme_color": "#C8372D",
+  "orientation": "portrait-primary",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["health", "education"],
+  "shortcuts": [
+    {
+      "name": "S'inscrire",
+      "short_name": "Inscription",
+      "description": "Accéder au formulaire d'inscription",
+      "url": "./index.html#inscription"
+    },
+    {
+      "name": "Formations",
+      "short_name": "Formations",
+      "description": "Voir toutes les formations",
+      "url": "./index.html#formations"
+    }
+  ]
+}
